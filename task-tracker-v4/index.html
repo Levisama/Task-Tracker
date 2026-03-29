@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Task Tracker v4</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Basic layout tweaks for v4 can live here or in style.css */
+  </style>
+</head>
+<body>
+<header>
+  <h1>Task Tracker v4</h1>
+  <button id="add-task-btn">Agregar Tarea</button>
+  <button id="export-csv">Export CSV</button>
+  <button id="export-pdf">Export PDF</button>
+  <input type="text" id="search-input" placeholder="Buscar tareas...">
+  <span id="app-status" style="margin-left:auto; padding:4px 8px; border-radius:6px; background:#d4edda; color:#155724; font-weight:bold;" title="Estado de la app">OK</span>
+</header>
+
+<aside id="sidebar">
+  <h3>Filtros</h3>
+  <div>
+    <strong>Tipo:</strong>
+    <button data-filter="all" class="type-filter active">Todo</button>
+    <button data-filter="logic" class="type-filter">Lógica</button>
+    <button data-filter="validation" class="type-filter">Validaciones</button>
+    <button data-filter="fix" class="type-filter">Correcciones</button>
+  </div>
+  <div>
+    <strong>Sprint:</strong>
+    <input type="text" id="sprint-filter" placeholder="Filtrar por sprint">
+  </div>
+  <div>
+    <strong>Prioridad:</strong>
+    <button data-filter="all-priority" class="priority-filter active">Todas</button>
+    <button data-filter="high" class="priority-filter">Alta</button>
+    <button data-filter="medium" class="priority-filter">Media</button>
+    <button data-filter="low" class="priority-filter">Baja</button>
+  </div>
+</aside>
+
+<main id="task-list"></main>
+
+<div id="progress-container">
+  <h3>Progreso por Sprint</h3>
+  <div id="progress-bars"></div>
+</div>
+
+<!-- Modal para agregar tarea -->
+<div id="modal" class="hidden">
+  <h2>Agregar Tarea</h2>
+  <input type="text" id="task-title" placeholder="Título">
+  <select id="task-type">
+    <option value="logic">Lógica</option>
+    <option value="validation">Validaciones</option>
+    <option value="fix">Correcciones</option>
+  </select>
+  <select id="task-priority">
+    <option value="low">Low</option>
+    <option value="medium" selected>Medium</option>
+    <option value="high">High</option>
+  </select>
+  <input type="text" id="task-sprint" placeholder="Sprint">
+  <input type="date" id="task-deadline">
+  <label><input type="checkbox" id="task-alerts"> Alerts</label>
+  <input type="number" id="task-alert-lead" min="0" max="365" value="1"> días de lead
+  <textarea id="task-notes" placeholder="Notas"></textarea>
+  <button id="save-task">Guardar</button>
+  <button id="close-modal">Cerrar</button>
+  
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>

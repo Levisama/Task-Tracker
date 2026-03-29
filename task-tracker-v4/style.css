@@ -1,0 +1,119 @@
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  margin: 0;
+  height: 100vh;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #2b2f3a;
+  color: white;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 100;
+}
+
+header button, header input {
+  height: 28px;
+  border-radius: 6px;
+}
+
+header input {
+  flex: 1 1 auto;
+  padding: 6px 8px;
+}
+
+#sidebar {
+  width: 240px;
+  background: #f5f5f5;
+  padding: 10px;
+  margin-top: 50px;
+}
+
+#task-list {
+  flex-grow: 1;
+  padding: 60px 20px 20px 20px;
+  overflow-y: auto;
+  min-height: 100%;
+}
+
+.task-item {
+  background: #e6e6e6;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: grab;
+}
+
+.task-item.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.task-item.dragging {
+  opacity: 0.5;
+}
+
+.hidden { display: none; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  margin-left: 6px;
+  color: white;
+}
+.badge-high { background: #e74c3c; }
+.badge-medium { background: #f39c12; }
+.badge-low { background: #2ecc71; }
+
+#modal {
+  position: fixed;
+  top: 20%;
+  left: 35%;
+  width: 30%;
+  background: white;
+  padding: 20px;
+  border: 1px solid #999;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+#modal input, #modal textarea, #modal select {
+  width: 100%;
+  margin: 5px 0;
+  padding: 6px;
+}
+
+#progress-container {
+  width: 240px;
+  background: #f5f5f5;
+  padding: 10px;
+  margin-top: 50px;
+  position: fixed;
+  right: 0;
+  top: 50px;
+}
+
+.progress-bar {
+  background: #ccc;
+  border-radius: 5px;
+  margin: 5px 0;
+  height: 20px;
+  position: relative;
+}
+.progress-bar-inner {
+  background: #4caf50;
+  height: 100%;
+  border-radius: 5px;
+  width: 0;
+  text-align: center;
+  color: white;
+  font-size: 12px;
+}
